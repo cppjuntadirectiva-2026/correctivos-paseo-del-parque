@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Correctivos — Condominio Paseo del Parque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --bg: #e2e7ed;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #555e6b;
+    --border: #c8cfd8;
+    --green: #2d6a4f;
+    --green-bg: #eaf3ee;
+    --blue: #1a4a8a;
+    --blue-bg: #e8f0fb;
+    --amber: #8a5a00;
+    --amber-bg: #fdf3e0;
+    --purple: #4a3a8a;
+    --purple-bg: #eeedfb;
+    --red: #9b1c1c;
+    --red-bg: #fef2f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5.5vw, 58px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 32px;
+  }
+  .stat {
+    padding: 0 40px 0 0;
+    margin-right: 40px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* NAV */
+  .sticky-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  }
+  .sticky-nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sticky-nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-link:hover { color: var(--navy); border-bottom-color: var(--navy); }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* INTRO */
+  .intro-block {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-block::before {
+    content: '!';
+    font-family: 'DM Serif Display', serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: 20px;
+    top: -30px;
+    line-height: 1;
+  }
+  .intro-block p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    max-width: 680px;
+    font-weight: 300;
+  }
+  .intro-block p + p { margin-top: 14px; }
+  .intro-block strong { color: white; font-weight: 600; }
+
+  /* SECTION */
+  .category-section { margin-bottom: 44px; }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .cat-left { display: flex; align-items: center; gap: 12px; }
+  .cat-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .cat-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--navy);
+  }
+  .cat-provider {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .cat-total {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .data-table thead th {
+    background: #f0f3f7;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 11px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table thead th.right { text-align: right; }
+  .data-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+    vertical-align: top;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody td.right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .data-table td.sub { font-size: 11px; color: var(--muted); margin-top: 2px; display: block; }
+  .data-table td.amount { font-weight: 600; color: var(--navy); }
+
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  /* TOTALS GRID */
+  .totals-section { margin-bottom: 48px; }
+  .totals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .total-tile {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-left: 4px solid;
+  }
+  .total-tile-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .total-tile-val { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; }
+  .grand-total-bar {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .grand-label { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 300; }
+  .grand-label strong { display: block; font-size: 15px; color: white; font-weight: 500; margin-bottom: 2px; }
+  .grand-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* PENDING */
+  .pending-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+  .pending-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .pending-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .pending-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .pending-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #f0ede8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pending-text { flex: 1; line-height: 1.5; }
+  .pending-amount { font-weight: 600; color: var(--navy); white-space: nowrap; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .cta-top {
+    padding: 48px 48px 36px;
+    position: relative;
+  }
+  .cta-top::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.07);
+  }
+  .urgency-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .urgency-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.8;
+    max-width: 680px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-body p + p { margin-top: 14px; }
+  .cta-body strong { color: white; font-weight: 600; }
+
+  .cuota-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .cuota-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .cuota-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cuota-desc { font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.4; }
+
+  /* OPCIONES */
+  .opciones-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 36px 48px;
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+  }
+  .opcion-box {
+    flex: 1;
+    border-radius: 14px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .opcion-a { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.4); }
+  .opcion-b { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18); }
+  .opcion-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .opcion-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .opcion-total {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .opcion-meses { margin-bottom: 16px; }
+  .mes-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+  }
+  .mes-row:last-child { border-bottom: none; }
+  .mes-label { color: rgba(255,255,255,0.6); font-weight: 300; }
+  .mes-val { color: white; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .opcion-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+    text-align: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .opcion-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.25);
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  /* VENCIMIENTO */
+  .vencimiento-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .venc-icon { font-size: 20px; flex-shrink: 0; }
+  .venc-text { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5; font-weight: 300; }
+  .venc-text strong { color: white; font-weight: 600; }
+
+  /* CONTOMETROS */
+  .contometros-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 28px 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .cont-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .cont-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 16px;
+    max-width: 640px;
+  }
+  .cont-body strong { color: white; font-weight: 600; }
+  .cont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .cont-case {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .cont-case-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; font-weight: 300; }
+  .cont-case-val { font-size: 16px; color: white; font-weight: 400; }
+  .cont-case-val strong { color: var(--gold); font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; }
+  .covers-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .cuota-strip {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .cuota-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .cuota-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cuota-desc { font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.4; }
+  .covers-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-right: 4px; }
+  .cover-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+  .cover-pip { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* CLOSING */
+  .closing-section {
+    border-left: 4px solid var(--gold);
+    padding: 32px 36px;
+    background: var(--surface);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 48px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .closing-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .closing-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .closing-body p + p { margin-top: 10px; }
+  .closing-body strong { color: var(--text); font-weight: 600; }
+
+  .sign-off {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sign-off-left { font-size: 13px; color: var(--muted); }
+  .sign-off-left strong { display: block; font-size: 15px; color: var(--navy); font-weight: 600; margin-bottom: 2px; }
+  .sign-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .sign-btn:hover { background: var(--navy-mid); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer strong { color: var(--navy); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 50px 20px 44px; }
+    .hero-stats { gap: 20px; }
+    .stat { padding-right: 20px; margin-right: 20px; }
+    .sticky-nav { padding: 0 16px; }
+    main { padding: 32px 16px 60px; }
+    .intro-block { padding: 28px 24px; }
+    .totals-grid { grid-template-columns: 1fr; }
+    .opciones-strip { flex-direction: column; padding: 24px; gap: 12px; }
+    .opcion-vs { width: auto; }
+    .vencimiento-strip { padding: 16px 24px; }
+    .contometros-strip { padding: 24px; }
+    .cont-grid { grid-template-columns: 1fr; }
+    .cta-top { padding: 32px 24px 24px; }
+    .grand-total-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .closing-section { padding: 24px 20px; }
+    .sign-off { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow fade-in">Comunicado oficial — Junta Directiva</div>
+    <h1 class="hero-title fade-in delay-1">Plan de Correctivos<br><em>Urgentes e Impostergables</em></h1>
+    <p class="hero-subtitle fade-in delay-2">Condominio Edificio Paseo del Parque — Situación crítica de infraestructura y propuesta de cuota extraordinaria</p>
+    <div class="hero-stats fade-in delay-3">
+      <div class="stat">
+        <span class="stat-num">S/ 163,250</span>
+        <span class="stat-label">Total en correctivos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">198</span>
+        <span class="stat-label">Departamentos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Sistemas críticos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">S/ 850</span>
+        <span class="stat-label">Cuota por propietario</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a href="#bombas" class="nav-link"><span class="nav-dot" style="background:#2d6a4f;"></span>Bombas y pozos</a>
+    <a href="#ascensores" class="nav-link"><span class="nav-dot" style="background:#1a4a8a;"></span>Ascensores</a>
+    <a href="#camaras" class="nav-link"><span class="nav-dot" style="background:#8a5a00;"></span>Cámaras</a>
+    <a href="#tierra" class="nav-link"><span class="nav-dot" style="background:#4a3a8a;"></span>Pozo a tierra</a>
+    <a href="#cuota" class="nav-link"><span class="nav-dot" style="background:#c9a84c;"></span>Cuota extraordinaria</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="intro-block fade-in">
+    <p>El Condominio Paseo del Parque atraviesa la <strong>situación de infraestructura más crítica de sus 10 años de existencia</strong>. Los sistemas fundamentales —agua, desagüe, ascensores, seguridad y electricidad— han alcanzado un nivel de deterioro que compromete directamente la habitabilidad, la seguridad y el valor del patrimonio de cada propietario.</p>
+    <p>El presente documento detalla los trabajos correctivos identificados y cotizados, y formaliza la propuesta de <strong>cuota extraordinaria</strong> aprobada por la Junta Directiva como único mecanismo viable para dar solución inmediata a esta emergencia.</p>
+  </div>
+
+  <!-- BOMBAS -->
+  <section class="category-section fade-in" id="bombas">
+    <div class="cat-header">
+      <div class="cat-left">
+        <div class="cat-num" style="background:#eaf3ee; color:#2d6a4f;">1</div>
+        <div>
+          <div class="cat-name">Bombas de agua y pozos sépticos</div>
+          <div class="cat-provider">Proveedor: Asistencias Blue Hogar S.A.C.</div>
+        </div>
+      </div>
+      <div class="cat-total" style="color:#2d6a4f;">S/ 136,358.44</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Trabajo</th>
+          <th class="right">Monto c/IGV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Despiece manifold Torre C — Cuarto de bombas 1<span class="sub">Desmontaje y reemplazo completo del manifold de carga y descarga</span></td>
+          <td class="right amount">S/ 30,585.60</td>
+        </tr>
+        <tr>
+          <td>Despiece manifold Torre B — Cuarto de bombas 1<span class="sub">Desmontaje y reemplazo completo del manifold de carga y descarga</span></td>
+          <td class="right amount">S/ 32,686.00</td>
+        </tr>
+        <tr>
+          <td>Despiece manifold Torre A — Cuarto de bombas 1<span class="sub">Desmontaje y reemplazo completo del manifold de carga y descarga</span></td>
+          <td class="right amount">S/ 29,464.60</td>
+        </tr>
+        <tr>
+          <td>Servicio correctivo tablero de control — Torre C<span class="sub">Reparación, configuración y puesta en marcha del tablero</span></td>
+          <td class="right amount">S/ 8,024.00</td>
+        </tr>
+        <tr>
+          <td>Correctivo pozo séptico #2<span class="sub">Intervención, limpieza y restauración del segundo pozo séptico</span></td>
+          <td class="right amount">S/ 11,328.00</td>
+        </tr>
+        <tr>
+          <td>Correctivo pozo séptico #3<span class="sub">Intervención, limpieza y restauración del tercer pozo séptico</span></td>
+          <td class="right amount">S/ 14,230.80</td>
+        </tr>
+        <tr>
+          <td>Atención de emergencia — Pozo sumidero 2<span class="sub">Servicio urgente de bombeo y control de desborde</span></td>
+          <td class="right amount">S/ 1,652.00</td>
+        </tr>
+        <tr>
+          <td>Cambio parcial manifold Torre C<span class="sub">Reemplazo de sección del manifold de carga y descarga</span></td>
+          <td class="right amount">S/ 8,387.44</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ASCENSORES -->
+  <section class="category-section fade-in" id="ascensores">
+    <div class="cat-header">
+      <div class="cat-left">
+        <div class="cat-num" style="background:#e8f0fb; color:#1a4a8a;">2</div>
+        <div>
+          <div class="cat-name">Ascensores y accesorios</div>
+          <div class="cat-provider">Proveedor: Accesorios & Ascensores S.A.C.</div>
+        </div>
+      </div>
+      <div class="cat-total" style="color:#1a4a8a;">S/ 10,299.04</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Cotización</th>
+          <th>Trabajo</th>
+          <th class="right">Fecha</th>
+          <th class="right">Monto c/IGV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cot. Nº 18-3181</td>
+          <td>Torre A izquierdo — Suministro e instalación de guías/rozaderas, alineamiento de rieles de cabina y contrapeso (09 paradas), calibración de puertas</td>
+          <td class="right" style="color:var(--muted); font-size:12px;">16/04/2026</td>
+          <td class="right amount">S/ 2,574.76</td>
+        </tr>
+        <tr>
+          <td>Cot. Nº 18-3182</td>
+          <td>Torre A derecho — Suministro e instalación de guías/rozaderas, alineamiento de rieles de cabina y contrapeso (09 paradas), calibración de puertas</td>
+          <td class="right" style="color:var(--muted); font-size:12px;">16/04/2026</td>
+          <td class="right amount">S/ 2,574.76</td>
+        </tr>
+        <tr>
+          <td>Cot. Nº 18-3183</td>
+          <td>Torre B — Suministro e instalación de guías/rozaderas, alineamiento de rieles de cabina y contrapeso (08 paradas), calibración de puertas</td>
+          <td class="right" style="color:var(--muted); font-size:12px;">16/04/2026</td>
+          <td class="right amount">S/ 2,574.76</td>
+        </tr>
+        <tr>
+          <td>Cot. Nº 18-3184</td>
+          <td>Torre C — Suministro e instalación de guías/rozaderas, alineamiento de rieles de cabina y contrapeso (08 paradas), calibración de puertas</td>
+          <td class="right" style="color:var(--muted); font-size:12px;">16/04/2026</td>
+          <td class="right amount">S/ 2,574.76</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CAMARAS -->
+  <section class="category-section fade-in" id="camaras">
+    <div class="cat-header">
+      <div class="cat-left">
+        <div class="cat-num" style="background:#fdf3e0; color:#8a5a00;">3</div>
+        <div>
+          <div class="cat-name">Cámaras de seguridad</div>
+          <div class="cat-provider">Proveedor: JsSecurity</div>
+        </div>
+      </div>
+      <div class="cat-total" style="color:#8a5a00;">S/ 1,593.00</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Cotización</th>
+          <th>Trabajo</th>
+          <th class="right">Fecha</th>
+          <th class="right">Monto c/IGV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cot. 002-2026</td>
+          <td>Mantenimiento preventivo de 22 cámaras — Incluye tapa rectangular ciega, canaletas, conectores DC, balum, fuentes de energía, mantenimiento de mástil PTZ, reseteo de grabadores, reubicación de cámara, 100 mts cable UTP y cajas de paso</td>
+          <td class="right" style="color:var(--muted); font-size:12px;">16/04/2026</td>
+          <td class="right amount">S/ 1,593.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- POZO A TIERRA -->
+  <section class="category-section fade-in" id="tierra">
+    <div class="cat-header">
+      <div class="cat-left">
+        <div class="cat-num" style="background:#eeedfb; color:#4a3a8a;">4</div>
+        <div>
+          <div class="cat-name">Mantenimiento de pozo a tierra</div>
+          <div class="cat-provider">Proveedor: por definir</div>
+        </div>
+      </div>
+      <div class="cat-total" style="color:#4a3a8a;">S/ 15,000.00</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Trabajo</th>
+          <th class="right">Estado</th>
+          <th class="right">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Revisión, limpieza y mantenimiento del sistema de puesta a tierra del condominio<span class="sub">Medición de resistividad, inspección de electrodos y revisión de conexiones en las 3 torres</span></td>
+          <td class="right"><span class="badge" style="background:#eeedfb; color:#4a3a8a;">Estimado</span></td>
+          <td class="right amount">S/ 15,000.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TOTALS -->
+  <div class="totals-section fade-in">
+    <div class="totals-grid">
+      <div class="total-tile" style="border-left-color:#2d6a4f;">
+        <div class="total-tile-label">Bombas y pozos sépticos</div>
+        <div class="total-tile-val" style="color:#2d6a4f;">S/ 136,358.44</div>
+      </div>
+      <div class="total-tile" style="border-left-color:#1a4a8a;">
+        <div class="total-tile-label">Ascensores</div>
+        <div class="total-tile-val" style="color:#1a4a8a;">S/ 10,299.04</div>
+      </div>
+      <div class="total-tile" style="border-left-color:#8a5a00;">
+        <div class="total-tile-label">Cámaras de seguridad</div>
+        <div class="total-tile-val" style="color:#8a5a00;">S/ 1,593.00</div>
+      </div>
+      <div class="total-tile" style="border-left-color:#4a3a8a;">
+        <div class="total-tile-label">Mantenimiento pozo a tierra</div>
+        <div class="total-tile-val" style="color:#4a3a8a;">S/ 15,000.00</div>
+      </div>
+    </div>
+    <div class="grand-total-bar">
+      <div class="grand-label">
+        <strong>Total general de correctivos (con IGV)</strong>
+        Puntos críticos 1 al 4 — 198 departamentos — Torres A, B y C
+      </div>
+      <div class="grand-amount">S/ 163,250.48</div>
+    </div>
+  </div>
+
+  <!-- PENDING -->
+  <div class="pending-section fade-in">
+    <div class="pending-title">Gestiones y trabajos adicionales</div>
+    <div class="pending-row">
+      <div class="pending-n">5</div>
+      <div class="pending-text">Mantenimiento del sistema de intercomunicación — Revisión y puesta en marcha de intercomunicadores en las 3 torres</div>
+      <div class="pending-amount">S/ 150.00</div>
+    </div>
+    <div class="pending-row">
+      <div class="pending-n">6</div>
+      <div class="pending-text">Regularización de pagos de Luz del Sur <span class="badge" style="background:#fef2f2; color:#9b1c1c;">Urgente</span><br><span style="font-size:12px; color:var(--muted);">Atraso de 2 recibos pendientes de pago — riesgo de corte del suministro eléctrico</span></div>
+      <div class="pending-amount">—</div>
+    </div>
+    <div class="pending-row">
+      <div class="pending-n" style="background:#fef2f2; color:#9b1c1c;">→</div>
+      <div class="pending-text">Fuga eléctrica detectada <span class="badge" style="background:#fef2f2; color:#9b1c1c;">Pendiente revisión Luz del Sur</span><br><span style="font-size:12px; color:var(--muted);">El monto del correctivo se determinará tras el diagnóstico oficial de Luz del Sur</span></div>
+      <div class="pending-amount">Por determinar</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section fade-in" id="cuota">
+    <div class="cta-top">
+      <div class="urgency-label"><span class="urgency-dot"></span>Acción requerida — Cuota extraordinaria</div>
+      <h2 class="cta-title">Una decisión que<br>no puede esperar más.</h2>
+      <div class="cta-body">
+        <p>Los sistemas de agua potable, desagüe, ascensores y seguridad del condominio <strong>no están en condiciones normales de operación</strong>. Cada día que pasa sin intervención aumenta el riesgo de un incidente mayor y eleva el costo de las reparaciones.</p>
+        <p>La Junta Directiva presenta dos modalidades de pago para la cuota extraordinaria. Ambas cubren el mismo total de <strong>S/ 848.00 por propietario</strong>. Los propietarios elegirán la opción con la que estén más conformes.</p>
+      </div>
+    </div>
+
+    <div class="opciones-strip">
+      <div class="opcion-box opcion-a">
+        <div class="opcion-badge">Opción A</div>
+        <div class="opcion-num">4 × S/ 212</div>
+        <div class="opcion-total">Total: S/ 848.00</div>
+        <div class="opcion-meses">
+          <div class="mes-row"><span class="mes-label">Mayo</span><span class="mes-val">S/ 212.00</span></div>
+          <div class="mes-row"><span class="mes-label">Junio</span><span class="mes-val">S/ 212.00</span></div>
+          <div class="mes-row"><span class="mes-label">Julio</span><span class="mes-val">S/ 212.00</span></div>
+          <div class="mes-row"><span class="mes-label">Agosto</span><span class="mes-val">S/ 212.00</span></div>
+        </div>
+        <div class="opcion-note">4 cuotas mensuales — vence más rápido</div>
+      </div>
+      <div class="opcion-vs">o</div>
+      <div class="opcion-box opcion-b">
+        <div class="opcion-badge">Opción B</div>
+        <div class="opcion-num">5 × S/ 170</div>
+        <div class="opcion-total">Total: S/ 850.00</div>
+        <div class="opcion-meses">
+          <div class="mes-row"><span class="mes-label">Mayo</span><span class="mes-val">S/ 170.00</span></div>
+          <div class="mes-row"><span class="mes-label">Junio</span><span class="mes-val">S/ 170.00</span></div>
+          <div class="mes-row"><span class="mes-label">Julio</span><span class="mes-val">S/ 170.00</span></div>
+          <div class="mes-row"><span class="mes-label">Agosto</span><span class="mes-val">S/ 170.00</span></div>
+          <div class="mes-row"><span class="mes-label">Setiembre</span><span class="mes-val">S/ 170.00</span></div>
+        </div>
+        <div class="opcion-note">5 cuotas mensuales — cuota más baja</div>
+      </div>
+    </div>
+
+    <div class="vencimiento-strip">
+      <div class="venc-icon">📅</div>
+      <div class="venc-text">
+        <strong>Fecha de vencimiento de recibos</strong>
+        A partir del recibo de mayo, la fecha de vencimiento será el <strong>05 de cada mes</strong> y así sucesivamente en adelante.
+      </div>
+    </div>
+
+    <div class="contometros-strip">
+      <div class="cont-title">Descuento por pago anticipado de contómetros</div>
+      <p class="cont-body">Los propietarios que ya abonaron el concepto de <strong>contómetros</strong> tendrán ese monto descontado automáticamente de su cuota extraordinaria como anticipo. El descuento se aplicará en el primer recibo de mayo:</p>
+      <div class="cont-grid">
+        <div class="cont-case">
+          <div class="cont-case-label">Pagó 1ra cuota de contómetros</div>
+          <div class="cont-case-val">Descuento: <strong>S/ 147.50</strong></div>
+        </div>
+        <div class="cont-case">
+          <div class="cont-case-label">Pagó 1ra y 2da cuota de contómetros</div>
+          <div class="cont-case-val">Descuento: <strong>S/ 214.76</strong></div>
+        </div>
+      </div>
+      <p class="cont-footer">La administración realizará el ajuste individual en el recibo de cada propietario según el historial de pagos registrado.</p>
+    </div>
+
+    <div class="covers-strip">
+      <span class="covers-label">Esta cuota cubre los puntos críticos:</span>
+      <span class="cover-pill"><span class="cover-pip" style="background:#4caf82;"></span>Bombas y pozos sépticos</span>
+      <span class="cover-pill"><span class="cover-pip" style="background:#5a8fd4;"></span>Ascensores</span>
+      <span class="cover-pill"><span class="cover-pip" style="background:#d4a85a;"></span>Cámaras de seguridad</span>
+      <span class="cover-pill"><span class="cover-pip" style="background:#a09ad4;"></span>Mantenimiento pozo a tierra</span>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing-section fade-in">
+    <p class="closing-quote">"En 10 años de existencia, este condominio nunca había necesitado una cuota extraordinaria. Hoy la necesita."</p>
+    <div class="closing-body">
+      <p>No se trata de una mejora ni de una inversión opcional. Se trata de <strong>mantener en pie lo que ya tenemos</strong>: agua que funciona, ascensores seguros, cámaras que protegen y una instalación eléctrica que no pone en riesgo a nuestras familias.</p>
+      <p>Postergar esta decisión no la hace desaparecer — solo la hace <strong>más cara y más peligrosa</strong>. La cuota propuesta equivale a menos de S/ 6 al día. Es el costo de preservar nuestro hogar y el valor de nuestro patrimonio.</p>
+      <p>La Junta Directiva ha actuado con transparencia: cada trabajo está documentado, cada cotización está respaldada, cada sol tiene un destino claro. <strong>Lo que necesitamos ahora es el compromiso de todos los propietarios.</strong></p>
+    </div>
+    <div class="sign-off">
+      <div class="sign-off-left">
+        <strong>Junta Directiva</strong>
+        Condominio Edificio Paseo del Parque · Abril 2026
+      </div>
+      <a href="mailto:cppjuntadirectiva@gmail.com" class="sign-btn">Contactar a la Junta →</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Documento oficial emitido por la <strong>Junta Directiva del Condominio Edificio Paseo del Parque</strong></p>
+  <p style="margin-top:6px;">Abril 2026 — Todos los montos incluyen IGV. Los valores estimados están sujetos a cotización formal.</p>
+</footer>
+
+</body>
+</html>
